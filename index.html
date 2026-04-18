@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AG1 × RK Gupta · Growth Package</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0805;--bg-2:#110e0a;--surface:#1a160f;--line:rgba(201,151,58,.15);--text:#f8f3e8;--muted:#a69885;--gold:#c9973a;--gold-2:#e2b96a;--gold-3:#f0d79a}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.65;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,rgba(201,151,58,.025) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;top:-30%;right:-10%;width:70%;height:80%;background:radial-gradient(circle,rgba(201,151,58,.07) 0%,transparent 60%);pointer-events:none;z-index:0}
+.container{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+nav{padding:28px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,8,5,.94);backdrop-filter:blur(14px);z-index:100}
+.nav-inner{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:22px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-cta{padding:10px 22px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:#0a0805;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px}
+section{padding:90px 0}
+.hero{padding:110px 0 80px;text-align:center}
+.eyebrow{display:inline-block;padding:6px 16px;background:rgba(201,151,58,.1);border:1px solid rgba(201,151,58,.3);border-radius:24px;font-size:12px;font-weight:600;color:var(--gold-2);letter-spacing:.2em;text-transform:uppercase;margin-bottom:28px}
+h1{font-size:clamp(44px,6vw,72px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:28px}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 50%,var(--gold-2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:clamp(30px,4vw,42px);font-weight:700;line-height:1.15;letter-spacing:-.02em;margin-bottom:18px}
+h3{font-size:22px;font-weight:700}
+p{color:var(--muted);font-size:17px;max-width:680px}
+.hero p{font-size:20px;margin:0 auto 40px}
+.meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta-item{text-align:center}
+.meta-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;margin-bottom:10px}
+.meta-value{font-size:18px;color:var(--text);font-weight:600}
+.del-item{background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:14px;margin-bottom:16px;overflow:hidden;transition:.3s}
+.del-item:hover{border-color:rgba(201,151,58,.4)}
+.del-header{padding:28px 32px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:20px}
+.del-title{display:flex;align-items:center;gap:20px;flex:1}
+.del-num{font-family:monospace;color:var(--gold);font-size:14px;font-weight:700;letter-spacing:.1em;min-width:32px}
+.del-icon{width:44px;height:44px;background:rgba(201,151,58,.08);border:1px solid rgba(201,151,58,.25);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.del-icon svg{width:20px;height:20px;stroke:var(--gold-2);fill:none;stroke-width:1.8}
+.del-meta h3{font-size:18px;margin-bottom:4px}
+.del-meta p{font-size:13px;color:var(--muted);margin:0}
+.del-toggle{width:32px;height:32px;border-radius:50%;background:rgba(201,151,58,.08);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;transition:.3s}
+.del-toggle::before,.del-toggle::after{content:'';position:absolute;background:var(--gold-2);top:50%;left:50%;transition:.3s}
+.del-toggle::before{width:12px;height:2px;transform:translate(-50%,-50%)}
+.del-toggle::after{width:2px;height:12px;transform:translate(-50%,-50%)}
+.del-item.open .del-toggle::after{opacity:0}
+.del-body{max-height:0;overflow:hidden;transition:.4s}
+.del-item.open .del-body{max-height:3000px;padding:0 32px 32px}
+.del-body-inner{padding-top:8px;border-top:1px solid var(--line);padding-left:52px}
+.del-body h4{font-size:15px;color:var(--gold-2);text-transform:uppercase;letter-spacing:.1em;margin:24px 0 12px}
+.del-body h4:first-child{margin-top:20px}
+.del-body p,.del-body li{font-size:15px;line-height:1.7;color:var(--muted)}
+.del-body ul{list-style:none;padding:0}
+.del-body li{padding:8px 0 8px 20px;position:relative}
+.del-body li::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;position:absolute;left:0;top:18px}
+.del-body strong{color:var(--text);font-weight:600}
+.del-link{display:inline-block;margin-top:20px;padding:12px 24px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:#0a0805;text-decoration:none;border-radius:8px;font-weight:700;font-size:14px}
+.cta-section{background:linear-gradient(135deg,rgba(201,151,58,.08) 0%,rgba(226,185,106,.03) 100%);border:1px solid rgba(201,151,58,.25);border-radius:24px;padding:80px 60px;text-align:center;margin:40px 0 80px}
+.cta-section h2{max-width:620px;margin:0 auto 20px}
+.cta-section p{margin:0 auto 36px;max-width:580px;font-size:18px}
+.cta-primary{display:inline-block;padding:20px 44px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:#0a0805;text-decoration:none;border-radius:12px;font-weight:700;font-size:16px;box-shadow:0 12px 40px rgba(201,151,58,.3)}
+.cta-primary:hover{transform:translateY(-2px)}
+.footer{padding:60px 0;border-top:1px solid var(--line);text-align:center}
+.footer p{margin:0 auto;font-size:14px}
+.footer a{color:var(--gold-2);text-decoration:none}
+@media(max-width:768px){
+.meta-grid{grid-template-columns:1fr}
+.cta-section{padding:50px 24px}
+.del-item.open .del-body{padding:0 20px 24px}
+.del-body-inner{padding-left:0}
+.del-header{padding:20px}
+section{padding:60px 0}
+}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.in{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<nav>
+<div class="container nav-inner">
+<div class="logo">AG1 CONSULTING</div>
+<a href="https://calendly.com/andreicopy/15min" class="nav-cta" target="_blank">Book A Call</a>
+</div>
+</nav>
+
+<section class="hero">
+<div class="container">
+<div class="eyebrow reveal">GROWTH PACKAGE · BUILT FOR RK</div>
+<h1 class="reveal">A Complete Growth System<br>Built For <em>RK Gupta</em></h1>
+<p class="reveal">Research, copy strategy, a live landing page for the Compound The Money workshop funnel, a 10-email nurture sequence, and a full backend framework - built this week, yours to use regardless.</p>
+<div class="meta-grid reveal">
+<div class="meta-item"><div class="meta-label">Prospect</div><div class="meta-value">RK Gupta</div></div>
+<div class="meta-item"><div class="meta-label">Built By</div><div class="meta-value">Andrei · AG1 Consulting</div></div>
+<div class="meta-item"><div class="meta-label">Delivered</div><div class="meta-value">April 17, 2026</div></div>
+</div>
+</div>
+</section>
+
+<section style="padding-top:40px">
+<div class="container">
+<div class="eyebrow reveal">DELIVERABLES</div>
+<h2 class="reveal">Inside The Package</h2>
+<p class="reveal" style="margin-bottom:40px">Six deliverables, each addressing a specific revenue lever I believe is being underused in the current Compound The Money ecosystem.</p>
+
+<div class="del-item reveal">
+<div class="del-header" onclick="this.parentElement.classList.toggle('open')">
+<div class="del-title">
+<span class="del-num">01</span>
+<div class="del-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div>
+<div class="del-meta"><h3>Research Snapshot</h3><p>5 gaps in the CTM funnel</p></div>
+</div>
+<div class="del-toggle"></div>
+</div>
+<div class="del-body"><div class="del-body-inner">
+<h4>The Five Gaps</h4>
+<ul>
+<li><strong>Free workshop is the only top-of-funnel.</strong> No evergreen VSL. Losing 60-70% of cold traffic who opt in but don't attend live.</li>
+<li><strong>No ascension from paid course to private community.</strong> Rs 15K-27K course buyers have no clear path to the 6K-member community.</li>
+<li><strong>1,282 IG posts with no email capture strategy.</strong> Platform risk is high, email is the only owned channel.</li>
+<li><strong>Zero English-first funnel for NRI traders.</strong> 18M+ Indian diaspora retail traders globally, not served by the Hindi-dominant branding.</li>
+<li><strong>No book-to-course funnel.</strong> Two bestsellers sitting on Amazon with no squeeze page pulling readers into the ecosystem.</li>
+</ul>
+<h4>The Highest-Impact Fix</h4>
+<p>Build an evergreen VSL funnel (English + Hindi) and a 14-day community ascension sequence. These two moves open up recurring revenue that's currently invisible and capture the traffic currently being thrown away.</p>
+</div></div>
+</div>
+
+<div class="del-item reveal">
+<div class="del-header" onclick="this.parentElement.classList.toggle('open')">
+<div class="del-title">
+<span class="del-num">02</span>
+<div class="del-icon"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></svg></div>
+<div class="del-meta"><h3>5 Campaign Angles</h3><p>Ready-to-film positioning hooks</p></div>
+</div>
+<div class="del-toggle"></div>
+</div>
+<div class="del-body"><div class="del-body-inner">
+<h4>Angle Matrix</h4>
+<ul>
+<li><strong>The Less Time You Give, The More You Earn</strong> - Permission to stay employed, contrarian to day-trader culture.</li>
+<li><strong>Non-Directional Is The Adult Version</strong> - Authority angle, positions buying as the beginner game.</li>
+<li><strong>The Rs 10 Lakh Account That Pays A Salary</strong> - Specific numbers, specific promise. Targets salaried traders.</li>
+<li><strong>From IT Job To Full-Time Trader In 4 Years</strong> - Origin story for the IT professional avatar.</li>
+<li><strong>The Non-Directional Income System</strong> - Mechanism-forward, for hot leads ready for flagship course.</li>
+</ul>
+<h4>Brand Voice Rules</h4>
+<p>Teacher-mentor, not trader-bro. Evidence-heavy. Real numbers, real names, real P&L. Avoid "secret formula," "guru," "life-changing." Wrong register for an educator with 10K+ students.</p>
+</div></div>
+</div>
+
+<div class="del-item reveal">
+<div class="del-header" onclick="this.parentElement.classList.toggle('open')">
+<div class="del-title">
+<span class="del-num">03</span>
+<div class="del-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none"/></svg></div>
+<div class="del-meta"><h3>3 Ad Scripts</h3><p>30-60 sec, film-ready</p></div>
+</div>
+<div class="del-toggle"></div>
+</div>
+<div class="del-body"><div class="del-body-inner">
+<h4>Script 1 - The 15-Minute Trader (30s)</h4>
+<p>Phone-P&L reveal. Rs 84,000 profit on 4 hours total time for the month. Contrarian to the screen-glued trader narrative.</p>
+<h4>Script 2 - The Nifty Doesn't Care (45s)</h4>
+<p>Chart reality. Sideways markets crush directional buyers. Sellers collect 70% of the time. 14 of 14 months profitable.</p>
+<h4>Script 3 - From 12 Years Of Code To Full-Time Trading (45s)</h4>
+<p>Origin story. Blew up Rs 3 lakh in 4 months. Senior trader flipped him to selling. 13 years later, 10K+ students.</p>
+</div></div>
+</div>
+
+<div class="del-item reveal">
+<div class="del-header" onclick="this.parentElement.classList.toggle('open')">
+<div class="del-title">
+<span class="del-num">04</span>
+<div class="del-icon"><svg viewBox="0 0 24 24"><path d="M3 7l9 6 9-6v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/><path d="M3 7l9 6 9-6"/></svg></div>
+<div class="del-meta"><h3>10-Email Nurture Sequence</h3><p>Story-based, 25-day drip</p></div>
+</div>
+<div class="del-toggle"></div>
+</div>
+<div class="del-body"><div class="del-body-inner">
+<h4>Sequence Overview</h4>
+<p>150-300 words per email, story-based, value-first. Written from RK to his audience. Final emails invite to free workshop and flagship RKCS course.</p>
+<h4>Email Arc</h4>
+<ul>
+<li>Day 0 - Welcome + buyer vs seller mindset</li>
+<li>Day 2 - "I blew up Rs 3 lakh in 4 months"</li>
+<li>Day 4 - The first profitable strategy (Bank Nifty credit spread)</li>
+<li>Day 7 - Rajesh - Rs 3L to Rs 11L in 14 months</li>
+<li>Day 10 - The 2% position sizing rule</li>
+<li>Day 13 - The SEBI 93% loss study</li>
+<li>Day 16 - Actual March 2026 P&L - Rs 84K on Rs 10L</li>
+<li>Day 19 - Workshop + RKCS course reveal</li>
+<li>Day 22 - The Rs 4 lakh student mistake</li>
+<li>Day 25 - Final CTA</li>
+</ul>
+</div></div>
+</div>
+
+<div class="del-item reveal">
+<div class="del-header" onclick="this.parentElement.classList.toggle('open')">
+<div class="del-title">
+<span class="del-num">05</span>
+<div class="del-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg></div>
+<div class="del-meta"><h3>Live Landing Page</h3><p>Workshop funnel, deployed</p></div>
+</div>
+<div class="del-toggle"></div>
+</div>
+<div class="del-body"><div class="del-body-inner">
+<h4>Live URL</h4>
+<p><a href="https://andrei170.github.io/rk-gupta-landing/" target="_blank" style="color:var(--gold-2)">andrei170.github.io/rk-gupta-landing/</a></p>
+<h4>What's On It</h4>
+<ul>
+<li>Dark trading aesthetic with green accents (P&L-native)</li>
+<li>Hero with VSL placeholder + 4-stat bar (13 years, 10K students, 6K community, 250K trained)</li>
+<li>3 Problem cards (buying direction, screen addiction, bad sizing)</li>
+<li>Actual March 2026 P&L panel - Rs 84K on Rs 10L account, 75% win rate</li>
+<li>3 Pillar framework (Sell Don't Buy, Manage Greeks, Size For Survival)</li>
+<li>Lead capture for free 3-hour workshop</li>
+<li>3 real student testimonials (Rajesh, community member, Priya)</li>
+<li>Offer box with free registration CTA</li>
+<li>RK bio section with IT-to-trader origin story</li>
+<li>6-question FAQ + final CTA</li>
+</ul>
+<a href="https://andrei170.github.io/rk-gupta-landing/" target="_blank" class="del-link">View Landing Page →</a>
+</div></div>
+</div>
+
+<div class="del-item reveal">
+<div class="del-header" onclick="this.parentElement.classList.toggle('open')">
+<div class="del-title">
+<span class="del-num">06</span>
+<div class="del-icon"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1118 0 9 9 0 01-18 0z"/><path d="M12 7v5l3 3"/></svg></div>
+<div class="del-meta"><h3>Short VSL Outline</h3><p>3-5 min structured preview</p></div>
+</div>
+<div class="del-toggle"></div>
+</div>
+<div class="del-body"><div class="del-body-inner">
+<h4>7-Section Structure</h4>
+<ul>
+<li><strong>Hook:</strong> "15 minutes a day, Rs 84K last month - here's why calls and puts keep losing"</li>
+<li><strong>Problem:</strong> Why 93% of Indian retail options traders lose money (SEBI data)</li>
+<li><strong>Credibility:</strong> 12 years in IT, Rs 3L blown, flipped to selling in 2013</li>
+<li><strong>Mechanism:</strong> The 3-pillar non-directional system (Sell, Manage Greeks, Size)</li>
+<li><strong>Proof:</strong> 3 student wins - Rajesh, Priya, Kiran - with real numbers</li>
+<li><strong>Offer:</strong> Register for the free 3-hour workshop</li>
+<li><strong>Close:</strong> "Last workshop you'll need if you're tired of losing on directional bets"</li>
+</ul>
+</div></div>
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="cta-section reveal">
+<div class="eyebrow">NEXT STEP</div>
+<h2>If Any Of This Clicks,<br>Let's Talk For 15 Minutes</h2>
+<p>No pitch unless it makes sense for both of us. Just a conversation about the VSL build, the community ascension sequence, and the NRI funnel - and whether they're worth building together.</p>
+<a href="https://calendly.com/andreicopy/15min" class="cta-primary" target="_blank">Book A 15-Min Call →</a>
+</div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="container">
+<p>Built by AG1 Consulting · <a href="mailto:info@andreicopy.net">info@andreicopy.net</a> · April 2026</p>
+</div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(e=>obs.observe(e));
+</script>
+</body>
+</html>
